@@ -4,9 +4,18 @@ A safe, approval-based backup tool that keeps an external hard drive in sync wit
 
 ## Why this exists
 
-I keep a large music collection (about 52 GB, 1,300+ lossless and MP3 files) on my phone's SD card and back it up to an external hard drive on a Windows laptop. Copy-and-paste in File Explorer re-checks every existing file and takes a long time, and it gives no clear picture of what actually changed.
+Have you ever had a large music collection on your phone and worried about keeping a reliable backup without accidentally losing files? That was me.
 
-PlaylistSync compares the phone with the backup, shows exactly what is new, changed or removed, and applies only the changes I approve. Nothing is copied, replaced or removed without my explicit confirmation, and nothing is ever permanently deleted.
+For casual listening, a streaming app is fine. But what I love is lossless, high-resolution FLAC at high bitrates, and I'd rather own those files than rent them. Paying for a premium plan isn't the issue. Collecting music has been my hobby since I first got access to the internet, so this library is years of my own effort, not just files.
+
+Today it's about 52 GB (1,300+ lossless FLAC and MP3 files) on my phone's SD card, backed up to an external hard drive on a Windows laptop. Every time, I backed up with copy-and-paste in File Explorer. It re-checked every existing file, took a long time, and never showed me what had actually changed. Losing even part of that collection isn't an option, so I asked myself:
+
+- What happens when I add songs to my phone?
+- How do I spot files that changed or disappeared?
+- How do I avoid re-copying a library that mostly hasn't changed?
+- Most importantly, how do I make sure a wrong sync never deletes or overwrites my backup?
+
+That last question shaped the whole design. PlaylistSync compares the phone with the backup, shows exactly what is new, changed or removed, and applies only the changes I approve. Nothing is copied, replaced or removed without my explicit confirmation, and nothing is ever permanently deleted.
 
 ## What it does
 
@@ -27,6 +36,8 @@ PlaylistSync compares the phone with the backup, shows exactly what is new, chan
 - Plans go stale if either side changes, and stale plans are refused.
 - The backup drive is on a denylist for the write engine. Only a one-run, signed authorization can write to it.
 - The sync stops at the first failure, so a failed copy can never lead to a removal.
+
+![Architecture](architecture.png)
 
 ## How it was built
 
